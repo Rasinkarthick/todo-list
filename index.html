@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #7c4dff;
+        }
+
+        button#addBtn {
+            padding: 12px 20px;
+            background-color: #7c4dff;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button#addBtn:hover {
+            background-color: #651fff;
+        }
+
+        /* List Items */
+        ul {
+            list-group: none;
+            padding: 0;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 12px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .todo-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .todo-item span {
+            flex: 1;
+            margin: 0 15px;
+            color: #444;
+        }
+
+        /* Completed State */
+        .completed {
+            background: #f8f9fa !important;
+            opacity: 0.6;
+        }
+
+        .completed span {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        /* Delete Button styling */
+        .del-btn {
+            background: #ff5252;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background 0.2s;
+        }
+
+        .del-btn:hover {
+            background: #e53935;
+        }
+
+        /* Custom Checkbox Size */
+        input[type="checkbox"] {
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>To Do List</h1>
+        <div class="input-group">
+            <input type="text" id="task-input" placeholder="What needs to be done?">
+            <button id="addBtn">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        let taskList = document.getElementById("taskList");
+        let taskInput = document.getElementById("task-input");
+        let addBtn = document.getElementById("addBtn");
+
+        function addTask() {
+            let taskText = taskInput.value;
+
+            if (taskText.trim() === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            let li = document.createElement("li");
+            li.className = "todo-item"; // Added this line to apply your styles!
+
+            let checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.addEventListener("change", function () {
+                if (this.checked) {
+                    li.classList.add("completed");
+                } else {
+                    li.classList.remove("completed");
+                }
+            });
+
+            let span = document.createElement("span");
+            span.innerText = taskText;
+
+            let delBtn = document.createElement("button");
+            delBtn.innerText = "Delete";
+            delBtn.className = "del-btn"; // Added class for styling
+
+            delBtn.onclick = function () {
+                taskList.removeChild(li);
+            };
+
+            li.appendChild(checkbox);
+            li.appendChild(span);
+            li.appendChild(delBtn);
+            taskList.appendChild(li);
+            taskInput.value = "";
+        }
+
+        addBtn.addEventListener("click", addTask);
+        taskInput.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                addTask();
+            }
+        });
+    </script>
+</body>
+</html>
